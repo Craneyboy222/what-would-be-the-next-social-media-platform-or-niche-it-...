@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  social-media-dashboard.json: |
+    {
+      "dashboard": {
+        "title": "Social Media App Metrics",
+        "panels": [
+          {
+            "type": "graph",
+            "title": "Request Latency",
+            "targets": [
+              {
+                "expr": "rate(http_request_duration_seconds_bucket{le='0.5'}[5m])"
+              }
+            ]
+          }
+        ]
+      }
+    }

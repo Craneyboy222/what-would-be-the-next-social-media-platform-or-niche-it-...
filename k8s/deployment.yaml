@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: social-media-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: social-media-app
+  template:
+    metadata:
+      labels:
+        app: social-media-app
+    spec:
+      containers:
+      - name: social-media-app
+        image: social-media-app:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+      - name: postgres
+        image: postgres:latest
+        envFrom:
+        - secretRef:
+            name: postgres-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: social-media-service
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: social-media-app
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-secret
+stringData:
+  POSTGRES_DB: "socialmediadb"
+  POSTGRES_USER: "admin"
+  POSTGRES_PASSWORD: "securepassword"

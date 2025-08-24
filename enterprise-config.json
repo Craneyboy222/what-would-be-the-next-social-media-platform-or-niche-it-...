@@ -1,0 +1,15 @@
+{
+  "security": {
+    "encryption": "AES-256",
+    "authentication": "OAuth 2.0",
+    "monitoring": "Sentry, New Relic"
+  },
+  "performance": {
+    "caching": "Redis",
+    "loadBalancing": "AWS ELB"
+  },
+  "scalability": {
+    "microservices": true,
+    "docker": true
+  }
+}

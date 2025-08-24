@@ -1,0 +1,64 @@
+/* Utility styles */
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.flex-col {
+  @apply flex flex-col;
+}
+
+.text-center {
+  @apply text-center;
+}
+
+.text-right {
+  @apply text-right;
+}
+
+.mt-1 {
+  @apply mt-1;
+}
+
+.mt-2 {
+  @apply mt-2;
+}
+
+.mt-4 {
+  @apply mt-4;
+}
+
+.mt-8 {
+  @apply mt-8;
+}
+
+.mb-1 {
+  @apply mb-1;
+}
+
+.mb-2 {
+  @apply mb-2;
+}
+
+.mb-4 {
+  @apply mb-4;
+}
+
+.mb-8 {
+  @apply mb-8;
+}
+
+.p-1 {
+  @apply p-1;
+}
+
+.p-2 {
+  @apply p-2;
+}
+
+.p-4 {
+  @apply p-4;
+}
+
+.p-8 {
+  @apply p-8;
+}

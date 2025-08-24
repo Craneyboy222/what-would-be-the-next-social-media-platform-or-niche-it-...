@@ -1,0 +1,1 @@
+export type SecurityEvent = 'LOGIN' | 'LOGOUT' | 'PASSWORD_CHANGE';
